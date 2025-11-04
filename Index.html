@@ -1,0 +1,332 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Pixel-Stamp</title>
+    <link rel="stylesheet" href="Styles.css">
+
+     <!-- Remixicon -->
+    <link href="https://cdn.jsdelivr.net/npm/remixicon@4.3.0/fonts/remixicon.css" rel="stylesheet">
+
+    <!-- Google Fonts -->
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;700&family=Roboto:wght@400;700&family=Helvetica+Neue&family=Courier+New&family=Georgia&family=Verdana&display=swap" rel="stylesheet">
+</head>
+<body>
+    <div class="app">
+  <div class="main-container">
+    <aside class="sidebar">
+      <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:12px;">
+        <h3 style="margin:0;font-size:18px">Pixel Stamp Maker</h3>
+      </div>
+      <br>
+      <div class="toolbar">
+        <button id="templatesBtn"><i class="ri-palette-fill"></i> Templates</button>
+        <button id="newStamp"><i class="ri-file-add-line"></i> New</button>
+        <button id="addRing"><i class="ri-add-circle-line"></i> Add Round</button>
+        <button id="addEllipse"><i class="ri-capsule-line"></i> Add Oval</button>
+        <button id="addRectangle"><i class="ri-rectangle-line"></i> Add Rectangle</button>
+        <button id="addSquare"><i class="ri-square-line"></i> Add Square</button>
+        <button id="addOctagon"><i class="ri-octagon-line"></i> Add Octagon</button>
+        <button id="addTextPath"><i class="ri-text-wrap"></i> Type on Path</button>
+        <button id="addTextLine"><i class="ri-text"></i> Text</button>
+        <button id="addIcon"><i class="ri-icons-line"></i> + Add Icon</button>
+        <button id="btnUpload"><i class="ri-upload-line"></i> Upload Image</button>
+        <button id="undoBtn"><i class="ri-arrow-go-back-line"></i> Undo</button>
+        <button id="redoBtn"><i class="ri-arrow-go-forward-line"></i> Redo</button>
+        <button id="toggleGrid"><i class="ri-grid-line"></i> Grid</button>
+        <div class="format-btns">
+          <button id="boldBtn">B</button>
+          <button id="italicBtn">I</button>
+        </div>
+      </div>
+      <div class="editor">
+        <div style="margin-top:10px">
+          <label>Text / Content</label>
+          <textarea id="content" placeholder="Enter your text here"></textarea>
+        </div>
+        <div class="controls">
+          <div>
+            <label>Font Family</label>
+            <select id="fontFamily">
+              <option value="Arial">Arial</option>
+              <option value="Times New Roman">Times New Roman</option>
+              <option value="Poppins">Poppins</option>
+              <option value="Roboto">Roboto</option>
+              <option value="Helvetica Neue">Helvetica Neue</option>
+              <option value="Courier New">Courier New</option>
+              <option value="Georgia">Georgia</option>
+              <option value="Verdana">Verdana</option>
+              <option value="AH Manal">AH Manal</option>
+            </select>
+          </div>
+          <div id="alignDiv" style="display:none">
+            <label>Alignment</label>
+            <select id="textAlign">
+              <option value="left">Left</option>
+              <option value="center">Center</option>
+              <option value="right">Right</option>
+              <option value="full">Full 360°</option>
+            </select>
+          </div>
+          <div id="transformDiv" style="display:none">
+            <label>Text Transform</label>
+            <select id="textTransform">
+              <option value="none">None</option>
+              <option value="uppercase">Uppercase</option>
+              <option value="lowercase">Lowercase</option>
+              <option value="capitalize">Capitalize</option>
+            </select>
+          </div>
+          <div id="decorationDiv" style="display:none">
+            <label>Decoration</label>
+            <select id="textDecoration">
+              <option value="none">None</option>
+              <option value="underline">Underline</option>
+              <option value="overline">Overline</option>
+              <option value="line-through">Line-through</option>
+            </select>
+          </div>
+          <div>
+            <label>Font size (px)</label>
+            <input id="fontSize" type="number" min="8" max="120" value="24" step="1" />
+          </div>
+          <div>
+            <label>Letter spacing (px)</label>
+            <input id="letterSpacing" type="number" min="0" max="10" value="0" step="0.1" />
+          </div>
+          <div>
+            <label>Stroke width (px)</label>
+            <input id="strokeWidth" type="number" min="1" max="40" value="2" step="1" />
+          </div>
+          <div id="primarySize">
+            <label id="primaryLabel">Radius / Size (px)</label>
+            <input id="radius" type="number" min="40" max="240" value="200" step="1" />
+          </div>
+          <div id="secondarySize" style="display:none">
+            <label id="secondaryLabel">Height / Ry (px)</label>
+            <input id="secondarySizeInput" type="number" min="40" max="240" value="200" step="1" />
+          </div>
+          <div id="lineHeightDiv" style="display:none">
+            <label>Line Height</label>
+            <input id="lineHeight" type="number" min="0.5" max="3" value="1.2" step="0.1" />
+          </div>
+          <div id="rotationDiv">
+            <label>Rotation (360°)</label>
+            <input id="textRotation" type="number" min="0" max="360" value="0" step="1" />
+          </div>
+          <div id="textSideDiv" style="display:none">
+            <label>Text position</label>
+            <select id="textSide">
+              <option value="top">Outside</option>
+              <option value="bottom">Inside</option>
+            </select>
+          </div>
+          <div id="offsetDiv" style="display:none">
+            <label id="offsetLabel">Offset (%)</label>
+            <input id="textOffset" type="number" min="-100" max="100" value="0" step="1" />
+          </div>
+          <div id="positionControls">
+            <div>
+              <label id="posXLabel">Position X</label>
+              <input id="posX" type="number" step="0.1" />
+            </div>
+            <div>
+              <label id="posYLabel">Position Y</label>
+              <input id="posY" type="number" step="0.1" />
+            </div>
+          </div>
+        </div>
+        <div id="attachDiv" style="display:none; margin-top:5px">
+          <button id="attachBtn" style="margin-right:8px">Attach to Shape</button>
+          <button id="detachBtn">Detach from Shape</button>
+        </div>
+        <div style="margin-top:12px">
+          <label>Colors</label>
+          <div class="color-group">
+            <label style="margin:0;min-width:80px">Text Color</label>
+            <input id="textColor" type="color" value="#000000" />
+          </div>
+          <div class="color-group" style="margin-top:8px">
+            <label style="margin:0;min-width:80px">Stroke Color</label>
+            <input id="strokeColor" type="color" value="#000000" />
+          </div>
+          <div class="color-group" id="fillGroup" style="margin-top:8px; display:none">
+            <label style="margin:0;min-width:80px">Fill</label>
+            <input type="checkbox" id="enableFill" style="margin-right:8px;" />
+            <input id="fillColor" type="color" value="#ffffff" />
+          </div>
+        </div>
+        <div style="margin-top:12px">
+          <label>Unit</label>
+          <select id="unitSelect">
+            <option value="cm">cm</option>
+            <option value="mm">mm</option>
+          </select>
+        </div>
+        <div class="layers" id="layers">
+          <label style="margin-bottom:6px">Layers</label>
+        </div>
+        <div class="footer">
+          <button id="downloadPNG" class="primary" style="flex:1"><i class="ri-arrow-down-fill"></i> PNG</button>
+          <button id="downloadJPEG" class="primary" style="flex:1"><i class="ri-arrow-down-fill"></i> JPEG</button>
+          <button id="downloadSVG" class="primary" style="flex:1"><i class="ri-arrow-down-fill"></i> SVG</button>
+          <button id="print" class="primary" style="flex: 1;"><i class="ri-printer-fill"></i> Print</button>
+        </div>
+      </div>
+    </aside>
+    <div class="stage-wrap">
+      <!-- <div style="position:absolute; top:-20px; left:-20px; width:20px; height:20px; background:#f7f7f9;"></div> -->
+      <svg id="hRuler" width="34%" height="20" style="position:absolute; top:170px; left:510px; background:#f7f7f9; overflow:visible; z-index:5;"></svg>
+      <svg id="vRuler" width="20" height="580px" style="position:absolute; left:480px; top:180px; background:#f7f7f9; overflow:visible; z-index:5;"></svg>
+      <svg id="svgRoot" width="100%" height="100%" viewBox="0 0 1320 1320" preserveAspectRatio="xMidYMid meet" style="background:white;">
+        <defs id="defs"></defs>
+        <g id="gridGroup"></g>
+        <g id="contentGroup"></g>
+      </svg>
+    </div>
+  </div>
+  <div class="modal" id="templatesModal">
+    <div class="modal-content">
+      <div class="modal-header">
+        <h2>Choose a Template</h2>
+        <button class="modal-close" id="closeModal">&times;</button>
+      </div>
+      <div class="templates-grid" id="templatesGrid"></div>
+    </div>
+  </div>
+  <div class="modal" id="iconsModal">
+    <div class="modal-content">
+      <div class="modal-header">
+        <h2>Choose Icon</h2>
+        <button class="modal-close" id="closeIconsModal">&times;</button>
+      </div>
+      <div class="category-tabs" id="categoryTabs"></div>
+      <div class="templates-grid" id="iconsGrid"></div>
+    </div>
+  </div>
+  <div class="modal" id="sizeModal">
+    <div class="modal-content">
+      <div class="modal-header">
+        <h2 id="sizeModalTitle">Enter Size</h2>
+        <button class="modal-close" id="closeSizeModal">&times;</button>
+      </div>
+      <div id="sizeInputs" style="display:grid; gap:8px;"></div>
+      <div style="margin-top:8px">
+        <label>Unit</label>
+        <select id="unitInput">
+          <option value="mm">mm</option>
+          <option value="cm">cm</option>
+        </select>
+      </div>
+      <div style="margin-top:12px; display:flex; gap:8px; justify-content:flex-end">
+        <button id="confirmSize">OK</button>
+        <button id="cancelSize">Cancel</button>
+      </div>
+    </div>
+  </div>
+  <div class="modal" id="paymentModal">
+    <div class="modal-content">
+      <div class="modal-header">
+        <h2>Complete Payment</h2>
+        <button class="modal-close" id="closePaymentModal">&times;</button>
+      </div>
+      <div style="margin-bottom:20px">
+        <p>Please complete the payment to download your stamp design.</p>
+  <h3>Upload Documents (PDF Only)</h3>
+  <!-- Company License Upload -->
+  <div class="upload-group">
+    <label for="companyLicense">1. Company License</label>
+    <div class="file-input-wrapper">
+      <input type="file" id="companyLicense" class="file-input" accept=".pdf" />
+      <label for="companyLicense" class="file-input-label">
+        Click or drag PDF file here
+      </label>
+    </div>
+    <div id="companyStatus" class="file-info"></div>
+  </div>
+
+  <!-- Emirates ID Upload -->
+  <div class="upload-group">
+    <label for="emiratesId">2. Emirates ID</label>
+    <div class="file-input-wrapper">
+      <input type="file" id="emiratesId" class="file-input" accept=".pdf" />
+      <label for="emiratesId" class="file-input-label">
+        Click or drag PDF file here
+      </label>
+    </div>
+    <div id="emiratesStatus" class="file-info"></div>
+  </div>
+
+  <!-- Confirmation Summary -->
+  <div id="confirmation" class="confirmation">
+    <strong>Uploaded Files:</strong><br>
+    <span id="summary"></span>
+  </div>
+
+  <!-- Final Checkbox -->
+  <div class="checkbox-group">
+    <label>
+      <input type="checkbox" id="finalConfirm" />
+      I confirm that both documents are correct and in PDF format.
+    </label>
+  </div>
+        <label>Product</label>
+        <select id="productType" style="margin-top:8px">
+          <option value="design">Only Stamp Design - 50 AED + VAT (2.50%) - 52.05 AED</option>
+          <option value="design_stamp">Design and Stamp - 100 AED + VAT (5%) - 105 AED</option>
+        </select>
+        <div id="totalAmount" style="margin-top:15px; margin-bottom: 15px; padding-left: 10px; height: 28px; color: white; background-color: green; font-weight:bold;">Total: 50 AED</div>
+        <label>Payment Method</label>
+        <select id="paymentMethod" style="margin-top:8px">
+          <option value="credit-card">Credit Card</option>
+          <option value="upi">UPI</option>
+          <option value="paypal">PayPal</option>
+        </select>
+      </div>
+      <div id="paymentForms">
+        <div id="credit-cardForm" class="payment-form">
+          <label>Card Number</label>
+          <input type="text" id="cardNumber" placeholder="1234 5678 9012 3456" oninput="formatCardNumber(this); validateForm()">
+          <span id="cardNumberError" class="error-message">Please enter a valid 16-digit card number.</span>
+          <label>Card Holder Name</label>
+          <input type="text" id="cardName" placeholder="John Doe" oninput="validateForm()">
+          <span id="cardNameError" class="error-message">Please enter the card holder's name.</span>
+          <label>Expiry Date</label>
+          <input type="text" id="expiry" placeholder="MM/YY" oninput="formatExpiry(this); validateForm()">
+          <span id="expiryError" class="error-message">Please enter a valid future expiry date (MM/YY).</span>
+          <label>CVV</label>
+          <input type="text" id="cvv" placeholder="123" oninput="this.value = this.value.replace(/\D/g, '').substring(0,4); validateForm()">
+          <span id="cvvError" class="error-message">Please enter a valid CVV (3-4 digits).</span>
+        </div>
+        <div id="upiForm" class="payment-form">
+          <label>UPI ID</label>
+          <input type="text" id="upiId" placeholder="example@upi" oninput="validateForm()">
+          <span id="upiIdError" class="error-message">Please enter a valid UPI ID (e.g., name@bank).</span>
+        </div>
+        <div id="paypalForm" class="payment-form">
+          <label>PayPal Email</label>
+          <input type="email" id="paypalEmail" placeholder="email@example.com" oninput="validateForm()">
+          <span id="paypalEmailError" class="error-message">Please enter a valid email address.</span>
+        </div>
+      </div>
+      <div style="display:flex; gap:8px; justify-content:flex-end">
+        <button id="payNow" disabled>Pay Now</button>
+        <button id="cancelPayment">Cancel</button>
+      </div>
+    </div>
+  </div>
+  <div class="success-modal" id="successModal">
+    <div class="tick"></div>
+    <h2>Payment Successful!</h2>
+    <p>Your file is downloading...</p>
+  </div>
+  <input id="upload" type="file" accept="image/*,.svg" style="display:none" />
+
+
+  <script src="Script.js"></script>
+
+
+
+</body>
+</html>
